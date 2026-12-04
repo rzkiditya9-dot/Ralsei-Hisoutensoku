@@ -1,2 +1,16 @@
+
+# Build output
+build/
+engine/build/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.pdb
+
+# Temporary files
+*.tmp
+*.log
 # Google App Engine generated folder
 appengine-generated/
