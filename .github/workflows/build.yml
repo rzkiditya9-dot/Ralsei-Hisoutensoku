@@ -1,0 +1,42 @@
+
+name: Ralsei Not Holding Back Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Checkout CharacterEngine
+        uses: actions/checkout@v4
+        with:
+          repository: SokuDev/CharacterEngine
+          path: engine
+          submodules: recursive
+
+      - name: Configure CMake
+        run: >
+          cmake -S engine -B engine/build
+          -G "NMake Makefiles"
+          -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile CharacterEngine
+        run: cmake --build engine/build --target CharacterEngine
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: CharacterEngine-Baseline
+          path: engine/build/CharacterEngine.dll
